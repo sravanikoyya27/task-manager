@@ -1,9 +1,21 @@
 import Header from '../components/Header'
+import AddTaskForm from '../components/AddTaskForm'
+import TaskList from '../components/TaskList'
+import './Home.css'
 
-function Home() {
+interface HomeProps {
+  email?: string
+  onSignOut: () => void
+}
+
+function Home({ email, onSignOut }: HomeProps) {
   return (
     <main>
-      <Header />
+      <Header email={email} onSignOut={onSignOut} />
+      <div className="home__content">
+        <AddTaskForm />
+        <TaskList />
+      </div>
     </main>
   )
 }

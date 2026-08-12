@@ -1,0 +1,76 @@
+.add-task {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.04);
+}
+
+.add-task__heading {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.add-task__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.add-task__field > span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.add-task__field input,
+.add-task__field textarea,
+.add-task__field select {
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 6px;
+}
+
+.add-task__field textarea {
+  resize: vertical;
+}
+
+.add-task__row {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.add-task__error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #d64545;
+}
+
+.add-task__submit {
+  align-self: flex-start;
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #2563eb;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-task__submit:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.add-task__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
