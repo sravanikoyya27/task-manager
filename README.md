@@ -9,6 +9,8 @@ private to the account that created it.
 The live app is hosted on AWS Amplify. Each user only ever sees their own tasks —
 this is enforced on the server, not just in the browser.
 
+**Live app:** https://main.d11s7txln683uo.amplifyapp.com
+
 ## Features
 
 - **Email auth** — sign up / sign in via Amazon Cognito, using Amplify's
