@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Amplify (generated per-environment — do not commit)
+amplify_outputs.json
+.amplify
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
