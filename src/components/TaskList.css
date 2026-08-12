@@ -31,7 +31,7 @@
 
 .task-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: auto 1fr auto auto auto;
   align-items: center;
   gap: 1rem;
   padding: 0.7rem 1rem;
@@ -39,8 +39,49 @@
   border-radius: 8px;
 }
 
+.task-row__check {
+  width: 1.05rem;
+  height: 1.05rem;
+  cursor: pointer;
+}
+
+.task-row--completed .task-row__title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
 .task-row__title {
   font-weight: 500;
+}
+
+.task-row__actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.task-row__action {
+  padding: 0.3rem 0.6rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.task-row__action:hover:not(:disabled) {
+  border-color: rgba(128, 128, 128, 0.7);
+}
+
+.task-row__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-row__action--delete:hover:not(:disabled) {
+  border-color: #dc2626;
+  color: #dc2626;
 }
 
 .task-row__due {

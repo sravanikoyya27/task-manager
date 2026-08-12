@@ -29,3 +29,29 @@ export const TASK_DEFAULTS = {
   priority: 'MEDIUM',
   status: 'OPEN',
 } as const satisfies Partial<Pick<Task, 'priority' | 'status'>>
+
+/**
+ * Mark a task complete: set status COMPLETED and stamp completedAt with now.
+ * The real-time observeQuery subscription reflects the change automatically.
+ */
+export function completeTask(id: string) {
+  return client.models.Task.update({
+    id,
+    status: 'COMPLETED',
+    completedAt: new Date().toISOString(),
+  })
+}
+
+/** Reopen a completed task: set status back to OPEN and clear completedAt. */
+export function reopenTask(id: string) {
+  return client.models.Task.update({
+    id,
+    status: 'OPEN',
+    completedAt: null,
+  })
+}
+
+/** Permanently delete a task. */
+export function deleteTask(id: string) {
+  return client.models.Task.delete({ id })
+}
